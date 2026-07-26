@@ -2,40 +2,39 @@
 #include <string>
 #include <windows.h>
 
+const std::wstring RU_LOWER = L"абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+const std::wstring RU_UPPER = L"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+const std::wstring EN_LOWER = L"abcdefghijklmnopqrstuvwxyz";
+const std::wstring EN_UPPER = L"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const std::wstring SPECIALS = L" !%$#@?*()-_=+";
+
 std::wstring caesar(std::wstring x, int y){
-    std::wstring ru = L"абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
-    std::wstring ruh = L"АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-    std::wstring eng = L"abcdefghijklmnopqrstuvwxyz";
-    std::wstring engh = L"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-    std::wstring specials = L" !%$#@?*()-_=+";
-
     for (wchar_t& c : x){
-        if (specials.find(c) != -1) {
+        if (SPECIALS.find(c) != std::wstring::npos) {
             continue;
         }
 
-        int index = eng.find(c);
-        if (index != -1) {
-            c = eng[(index + y) % 26];
+        size_t index = EN_LOWER.find(c);
+        if (index != std::wstring::npos) {
+            c = EN_LOWER[(index + y) % 26];
             continue;
         }
 
-        int index_h = engh.find(c);
-        if (index_h != -1) {
-            c = engh[(index_h + y) % 26];
+        size_t index_h = EN_UPPER.find(c);
+        if (index_h != std::wstring::npos) {
+            c = EN_UPPER[(index_h + y) % 26];
             continue;
         }
 
-        int index_ru = ru.find(c);
-        if (index_ru != -1) {
-            c = ru[(index_ru + y) % 33];
+        size_t index_ru = RU_LOWER.find(c);
+        if (index_ru != std::wstring::npos) {
+            c = RU_LOWER[(index_ru + y) % 33];
             continue;
         }
 
-        int index_ruh = ruh.find(c);
-        if (index_ruh != -1) {
-            c = ruh[(index_ruh + y) % 33];
+        size_t index_ruh = RU_UPPER.find(c);
+        if (index_ruh != std::wstring::npos) {
+            c = RU_UPPER[(index_ruh + y) % 33];
             continue;
         }
     }
