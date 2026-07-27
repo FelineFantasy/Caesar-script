@@ -42,9 +42,9 @@ std::wstring caesar(std::wstring x, int y){
 }
 
 int main(){
-    SetConsoleCP(CP_UTF8);
-    SetConsoleOutputCP(CP_UTF8);
-    setlocale(LC_ALL, "ru_RU.UTF-8");
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    setlocale(LC_ALL, "Russian");
 
     while(true){
         std::wcout << L"Введите текст для шифрования!\n";
